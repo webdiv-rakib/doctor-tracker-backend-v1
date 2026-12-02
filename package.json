@@ -8,7 +8,7 @@
   "main": "server.ts",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
+    "build": "tsup src/index.ts --format esm --platform node --target node20 --outDir api --external mongoose --external express --external bcryptjs",
     "start": "node dist/server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
