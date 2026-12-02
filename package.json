@@ -7,11 +7,12 @@
   "type": "module",
   "main": "server.ts",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsup src/index.ts --format esm --platform node --target node20 --outDir api --external mongoose --external express --external bcryptjs",
-    "start": "node dist/server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "dev": "tsx watch src/server.ts",
+  "build": "tsup src/index.ts --format esm --platform node --target node20 --outDir api --external mongoose --external express --external bcryptjs",
+  "postinstall": "npm run build",
+  "start": "node api/index.js",
+  "seed": "tsx src/app/utils/seed.ts"
+},
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
     "@types/cookie-parser": "^1.4.10",
