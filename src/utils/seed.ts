@@ -112,13 +112,14 @@ export const seedSampleData = async () => {
 
         const patientsPayload = patientNames.map((name, idx) => {
             const createdAt = new Date(Date.now() - (idx % 8) * 24 * 60 * 60 * 1000);
+            const assignedDoctor = doctors[idx % doctors.length]!;
             return {
                 name,
                 age: 22 + (idx % 45),
                 gender: genders[idx % 2],
                 phone: `017${String(10000000 + idx * 12345).slice(0, 8)}`,
                 condition: conditions[idx % conditions.length],
-                doctorId: doctors[idx % doctors.length]._id,
+                doctorId: assignedDoctor._id,
                 createdAt,
                 updatedAt: createdAt,
             };
