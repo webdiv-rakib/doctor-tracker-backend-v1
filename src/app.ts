@@ -9,6 +9,7 @@ import { notFound } from './middleware/notFound';
 import { AuthRoute } from './modules/auth/auth.route';
 import { DashboardRoutes } from './modules/dashboard/dashboard.route';
 import { DoctorRoute } from './modules/doctor/doctor.route';
+import { PatientRoute } from './modules/patient/patient.route';
 
 
 
@@ -46,7 +47,7 @@ app.get('/', async (req: Request, res: Response) => {
 })
 app.use('/api/v1/auth', AuthRoute);
 app.use('/api/v1/doctors', DoctorRoute);
-// app.use('/api/v1/patients', PatientRoute);
+app.use('/api/v1/patients', PatientRoute);
 app.use('/api/v1/dashboard', DashboardRoutes);
 
 
